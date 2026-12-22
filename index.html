@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Prášil – malíř, Plzeň a okolí</title>
+<meta name="description" content="Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.">
+<style>
+:root{--m:#274484;--z:#eef3fb;--t:#1c2529;--a:#ffcf4a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.6 system-ui,sans-serif;color:var(--t);background:#fff;padding-bottom:76px}
+#termin{background:var(--a);text-align:center;padding:9px 16px;font-weight:700;font-size:16px}
+header,section,footer{padding:48px 20px;max-width:760px;margin:auto}
+header{padding-top:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:20px}
+.logo img{height:40px}
+h1{font-size:clamp(38px,11vw,64px);line-height:1.05;color:var(--m);margin:20px 0 12px}
+h2{font-size:28px;color:var(--m);margin-bottom:24px}
+.foto{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;border-radius:24px;background:var(--z)}
+.btn{display:block;text-align:center;padding:15px;border-radius:40px;border:2px solid var(--m);background:var(--m);color:#fff;font:700 18px system-ui;text-decoration:none;margin-top:12px;cursor:pointer;width:100%}
+.btn.o{background:#fff;color:var(--m)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.k{background:var(--z);border-radius:18px;padding:22px}
+.k i{font-style:normal;font-size:32px;display:block}
+.k img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#ddd}
+.p{text-align:center;border:1px solid #ddd;border-radius:12px;padding:20px}
+details{border-bottom:1px solid #ddd;padding:16px 0}
+summary{font-weight:700;cursor:pointer}
+input,textarea{width:100%;padding:14px;margin-top:10px;border:1px solid #aaa;border-radius:12px;font:inherit}
+a{color:var(--m)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px;background:#fff;box-shadow:0 -2px 10px #0002}
+nav .btn{margin:0;padding:11px}
+body{background:linear-gradient(180deg,#e9f0f2,#fff 500px,#f8fafd)}
+h1,h2{letter-spacing:-.02em}
+.foto{box-shadow:0 24px 40px -18px #27448480}
+.k,.p,details,form{background:linear-gradient(145deg,#fff,#eef3fb);border:1px solid #fff;border-radius:18px;box-shadow:0 14px 28px -16px #27448466,0 2px 5px #27448414}
+details{padding:18px 20px;margin-bottom:14px}
+details p{margin-top:10px}
+details ul{padding-left:20px}
+form{padding:20px}
+.btn{background:linear-gradient(180deg,#35569c,#1f376e);box-shadow:0 8px 16px -8px #274484aa,inset 0 1px 0 #fff4}
+.btn.o{background:linear-gradient(180deg,#fff,#eef3fb)}
+#termin{background:linear-gradient(180deg,#ffd96f,#ffc52e)}
+.k svg{width:56px;height:56px;padding:13px;margin-bottom:12px;display:block;border-radius:16px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(145deg,#4a6cb0,#1f376e);box-shadow:0 8px 14px -7px #1f376e99}
+body{background:linear-gradient(160deg,#f8fafd,#cad9f1 700px,#fff 1000px,#f8fafd)}
+#termin{background:#d3e1f2;color:#1c2529}
+h1::after{content:"";display:block;width:90px;height:7px;background:#7ea3c9;margin-top:14px}
+.k svg{width:96px;height:96px;padding:0;margin:4px auto 14px;background:none;box-shadow:none;border-radius:0;stroke:#274484;stroke-width:1.2}
+.k:has(>svg){text-align:center;font-weight:600;padding:28px 20px}
+.btn{background:#d3e1f2;color:#274484;border:1px solid #b9cce8;box-shadow:0 4px 10px -6px #27448455}
+.btn.o{background:#fff;color:#274484}
+.foto{display:block;aspect-ratio:auto;height:auto;max-height:520px;object-fit:contain;background:none;box-shadow:none}
+body{padding-bottom:0}
+#banner{position:sticky;top:0;z-index:5;background:#d3e1f2;box-shadow:0 4px 12px -6px #27448466}
+#termin{padding:8px 12px 4px}
+.akce{display:flex;gap:8px;justify-content:center;padding:4px 12px 10px}
+.akce .btn{margin:0;width:auto;padding:8px 16px;font-size:16px;background:#fff}
+section{scroll-margin-top:100px}
+.zak{margin-bottom:20px}
+.zak h3{color:#274484;margin-bottom:10px}
+.fotky{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.k .fotky img{width:85%;max-width:360px;flex:none;scroll-snap-align:start}
+.zak p{margin-top:10px;white-space:pre-line}
+.fotky{gap:0;scrollbar-width:none}
+.k .fotky img{width:100%;max-width:none;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
+.obal{position:relative}
+.sipka,.zavrit{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:#fffd;color:#274484;font:26px/1 system-ui;cursor:pointer}
+.sipka{top:calc(50% - 22px)}
+.vlevo{left:8px}.vpravo{right:8px}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:#000e}
+dialog[open]{display:flex;align-items:center}
+dialog .obal{width:100%}
+dialog .fotky img{flex:0 0 100%;width:100%;height:85vh;object-fit:contain;scroll-snap-stop:always}
+.zavrit{top:12px;right:12px}
+.menu{position:static;display:flex;gap:2px;justify-content:safe center;overflow-x:auto;padding:0 8px 6px;background:none;box-shadow:none;scrollbar-width:none}
+.menu a{flex:none;padding:6px 9px;font-size:15px;font-weight:600;color:#274484;text-decoration:none}
+section{scroll-margin-top:150px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hodnoceni{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;margin:20px 0 4px;padding:14px 20px;background:#fff;border-radius:20px;box-shadow:0 14px 28px -16px #27448488;text-decoration:none}
+.hodnoceni b{font-size:44px;line-height:1;color:#274484}
+.hodnoceni span{font-size:15px;font-weight:600;color:#1c2529;line-height:1.3}
+.hodnoceni svg{display:block;width:132px;fill:#fbbc04;margin-bottom:5px}
+#loga{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+#loga img{width:100%;height:90px;object-fit:contain;padding:14px;background:#fff;border-radius:16px;box-shadow:0 10px 22px -14px #27448466}
+#gdpr{width:min(680px,94%);height:auto;max-height:88vh;margin:auto;padding:20px;border-radius:18px;background:#fff;color:#1c2529;overflow:auto;font-size:16px}
+#gdpr[open]{display:block}
+#gdpr::backdrop{background:#0008}
+#gdpr form{position:sticky;top:0;text-align:right;background:none;border:0;box-shadow:none;padding:0}
+#gdpr button{padding:8px 14px;border:1px solid #b9cce8;border-radius:30px;background:#d3e1f2;color:#274484;font:600 15px system-ui;cursor:pointer}
+#gdpr h2{font-size:23px;margin:12px 0}
+#gdpr h3{font-size:18px;color:#274484;margin:18px 0 8px}
+#gdpr p{margin-bottom:8px}
+#gdpr ul{padding-left:20px}
+.misto{display:flex;align-items:center;gap:8px;width:fit-content;margin:20px 0 -6px;padding:8px 18px 8px 14px;border-radius:40px;background:#274484;color:#fff;font-weight:700}
+.misto svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.dvojice{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:20px}
+.dvojice .hodnoceni{margin:0;width:auto;gap:10px;padding:12px}
+.dvojice .hodnoceni b{font-size:32px}
+.dvojice .hodnoceni span{font-size:13px;min-width:0}
+.dvojice .hodnoceni svg{width:100px;max-width:100%}
+.dvojice .misto{margin:0;width:auto;flex-direction:column;justify-content:center;gap:4px;padding:10px;border-radius:20px;text-align:center;font-size:14px;line-height:1.3}
+label{display:block;margin-top:18px;font-weight:700;color:#274484}
+#napoveda{font-size:15px;line-height:1.45;color:#4a5560}
+.foto-tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:#d3e1f2;font-size:16px;line-height:1.45}
+.dvojice .misto{box-shadow:0 14px 28px -16px #27448488}
+#zakazky{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 30px;align-items:stretch}
+#zakazky .zak{flex:0 0 min(82%,230px);margin:0;padding:14px;scroll-snap-align:start;min-width:0}
+.zak h3{font-size:17px;line-height:1.3}
+.zak p{font-size:15px}
+.vse #zakazky{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}
+#videa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:12px}
+#videa figure{flex:0 0 min(82%,300px);scroll-snap-align:start}
+#videa button,#videa iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#000}
+#videa button img{width:100%;height:100%;object-fit:cover}
+#videa button::after{content:"▶";position:absolute;top:50%;left:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:#274484e6;color:#fff;font:22px/54px system-ui}
+#videa figcaption{font-size:15px;margin-top:8px}
+.vse #videa{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}
+#recenze{padding-top:24px;padding-bottom:24px}
+#recenze .sk-ww-google-reviews{max-height:420px;overflow-y:auto;border-radius:16px}
+</style>
+</head>
+<body>
+<div id="banner">
+  <div id="termin">Volné termíny výmalby: zavolejte 704 738 111</div>
+  <div class="akce"><a class="btn" href="tel:+420704738111">Zavolat 704 738 111</a><a class="btn o" href="#formular">Formulář</a></div>
+  <nav class="menu" aria-label="Části stránky"><a href="#recenze">Recenze</a><a href="#postup">Postup</a><a href="#realizace">Zakázky</a><a href="#firmy">Spolupráce</a><a href="#otazky">Otázky</a></nav>
+</div>
+
+<header>
+  <div class="logo"><img src="logo.png" alt="" onerror="this.remove()">Martin Prášil</div>
+  <img class="foto" src="foto.png" alt="Malíř Martin Prášil">
+  <h1>Výmalba bez starostí</h1>
+  <p>Zakládám si na lidském přístupu, dodržení termínu a profesionálním výsledku. Úklid v ceně.</p>
+  <div class="dvojice">
+    <a class="hodnoceni" href="#recenze"><b>5,0</b><span><svg viewBox="0 0 128 24" role="img" aria-label="5 z 5 hvězdiček"><path transform="translate(0)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(26)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(52)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(78)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(104)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/></svg>Více než 70 recenzí na Googlu</span></a>
+    <div class="misto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Maluji v Plzni a okolí</div>
+  </div>
+</header>
+
+<section id="recenze">
+  <h2>Recenze</h2>
+  <div class="sk-ww-google-reviews" data-embed-id="25701897"></div>
+  <script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer></script>
+</section>
+
+<section id="postup">
+  <h2>Potřebujete vymalovat?</h2>
+  <div class="g">
+    <div class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Kontaktujte mě</div>
+    <div class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>Vytvořím cenový odhad – ZDARMA</div>
+    <div class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Na místě určíme finální cenu</div>
+    <div class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-3 9M7 12h9l2 9H5zM10 21v-4M14 21v-4"/></svg>Úklid po práci v ceně</div>
+    <div class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>Předání</div>
+  </div>
+</section>
+
+<section id="realizace">
+  <h2>Hotové zakázky</h2>
+  <div id="zakazky"></div>
+  <div id="videa"></div>
+  <a class="btn o" href="zakazky.html">Všechny zakázky</a>
+</section>
+
+<section id="firmy">
+  <h2>Spolupracuji</h2>
+  <div id="loga"></div>
+</section>
+
+<section id="otazky">
+  <h2>Časté otázky</h2>
+  <details><summary>Jak rychle můžete přijet?</summary><p>Nejbližší volný termín pravidelně zveřejňujeme na našich webových stránkách. Pokud to bude alespoň trochu možné, vždy se vám pokusíme vyjít vstříc.</p></details>
+  <details><summary>Jak dlouho trvá výmalba 3+kk?</summary><p>Doba výmalby závisí především na stavu bytu. U standardního a dobře udržovaného bytu obvykle práce trvají přibližně 2 dny. Pokud jsou potřeba rozsáhlejší opravy, například vyspravení většího množství děr, opravy velkých prasklin, škrábání starých vrstev nebo odstranění zatečenin, může se výmalba protáhnout na 3 dny i déle.</p></details>
+  <details><summary>Můžu v bytě zůstat během malování?</summary><p>Ve většině případů klienti během prací odcházejí a nechávají nám klíče. A skutečně nejlepší pocit bývá, když se vrátíte do již vymalovaného a uklizeného prostoru. Pokud v bytě ale potřebujete zůstat, je to samozřejmě možné, jen prosím počítejte s omezeným komfortem během prací.</p></details>
+  <details><summary>Jaké barvy používáte?</summary><p>Pracujeme s profesionálními barvami od české společnosti <a href="https://www.stachema.cz/">Stachema</a>. S těmito barvami máme dlouhodobě velmi dobré zkušenosti a osvědčily se nám kvalitou i spolehlivostí.</p></details>
+  <details><summary>Stěhování nábytku – kdo ho zajišťuje?</summary><p>Pokud nemáte nikoho, kdo by vám s přesunem nábytku pomohl, můžete si tuto službu objednat u nás a my vše zařídíme.</p></details>
+  <details><summary>Jak se počítá plocha výmalby?</summary><p>Stručně řečeno podle plochy stěn a stropů, které je potřeba vymalovat.</p><p>Příklad výpočtu: plochu stěn obdélníkového pokoje o velikosti 5 × 4 m a výšce 2,6 m spočítám následovně: 2 × (5 + 4) = 18 m × 2,6 = 46,8 m². Ještě musím přičíst plochu stropu: 46,8 + (5 × 4) = 66,8 m².</p><p><b>Odečítají se okna a dveře?</b> Odpověď zní: částečně. Otvory (okna, dveře, výklenky) do 4 m² se neodečítají. U větších než 4 m² se odečítá pouze plocha přesahující 4 m².</p><p>Proč? Tento způsob výpočtu je standardizovaný a zohledňuje pracnost malířských prací. Obmalování, přesné ořezání a zakrývání otvorů a nepohyblivého nábytku je časově náročnější než malování celé stěny. Tyto práce by při odečítání všech ploch nebyly započítány.</p><p><b>Tip na závěr:</b> Počítání stěnové plochy je časově náročnější. Standardně stačí uvést podlahovou plochu. Cena podlahové plochy a stěnové plochy vychází velmi podobně. A pokud se vám to jednoduše měřit nechce, plochu prostě odhadněte a my na místě vše profesionálně přeměříme.</p></details>
+  <details><summary>Je potřeba barvu škrábat?</summary><p>Staré nátěry mohou být zvětralé, křídovat, praskat nebo se loupat. Na takovém podkladu nová barva špatně drží.</p><p><b>Udělejte zkoušku přilnavosti:</b></p><ul><li>Navlhčete malou plochu zdi houbičkou a po pár minutách zkuste starý nátěr setřít rukou.</li><li>Pokud jde barva snadno dolů, nebo se odlupuje, je potřeba ji odstranit.</li></ul><p><b>Sledujte praskliny a odlupování:</b> pokud jsou ve staré malbě bubliny, musí se odstranit až na pevný podklad.</p><p><b>Zkontrolujte počet vrstev:</b> pokud je na zdi příliš mnoho vrstev starých nátěrů, je lepší vše škrábnout až na štuk.</p><p><b>Kdy škrábat nemusíte?</b> Pokud je stávající malba soudržná bez odlupování, bez prasklin a pevně přilne i po navlhčení, stačí jen zbavit pavučin a napenetrovat. To zlepší přilnavost nové barvy a sjednotí savost podkladu.</p><p>Tip: Pokud si nejste jistí, rádi vám přijedeme poradit a navrhneme správný postup přímo pro váš interiér. Kontaktujte mě a nechte přípravu i malování na nás.</p></details>
+</section>
+
+<section id="formular">
+  <h2>Odhad zdarma</h2>
+  <form id="f">
+    <input name="jmeno" placeholder="Jméno" aria-label="Jméno" required>
+    <input name="telefon" type="tel" placeholder="Telefon" aria-label="Telefon" required>
+    <label for="zprava">Co chcete vymalovat?</label>
+    <p id="napoveda">Napište třeba: adresu, velikost bytu nebo domu, požadovaný termín výmalby, odlupující se barvu, praskliny, tapety apod.</p>
+    <textarea id="zprava" name="zprava" rows="6" aria-describedby="napoveda"></textarea>
+    <p class="foto-tip"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#274484" stroke-width="1.8" style="vertical-align:-5px;margin-right:6px" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Budu rád za fotky.</b> Přiložte je prosím do e-mailu, který se otevře, a odešlete.</p>
+    <button class="btn">Připravit e-mail</button>
+  </form>
+</section>
+
+<footer>
+  <p><a href="tel:+420704738111">+420 704 738 111</a><br>
+  <a href="mailto:prasil.martin@gmail.com">prasil.martin@gmail.com</a><br>
+  Plzeň a okolí<br>IČO: 759 098 21<br>
+  <a href="#" onclick="document.getElementById('gdpr').showModal();return false">Ochrana osobních údajů</a></p>
+</footer>
+
+<dialog id="gdpr">
+<form method="dialog"><button>Zavřít ✕</button></form>
+<h2>Podmínky ochrany osobních údajů</h2>
+<h3>I. Základní ustanovení</h3>
+<p>Správcem osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU) 2016/679 o ochraně fyzických osob v souvislosti se zpracováním osobních údajů a o volném pohybu těchto údajů (dále jen: „GDPR“) je Martin Prášil, IČ 75909821 se sídlem K Osnici 1253, Jesenice u Prahy (dále jen: „správce“).</p>
+<p>Osobními údaji se rozumí veškeré informace o identifikované nebo identifikovatelné fyzické osobě; identifikovatelnou fyzickou osobou je fyzická osoba, kterou lze přímo či nepřímo identifikovat, zejména odkazem na určitý identifikátor, například jméno, identifikační číslo, lokační údaje nebo na jeden či více zvláštních prvků fyzické, fyziologické, genetické, psychické, ekonomické, kulturní nebo společenské identity této fyzické osoby.</p>
+<h3>II. Zákonný důvod zpracování osobních údajů</h3>
+<p>Zákonným důvodem zpracování osobních údajů je plnění smlouvy mezi Vámi a správcem podle čl. 6 odst. 1 písm. b) GDPR (dále jen „Plnění smlouvy“).</p>
+<h3>III. Doba uchovávání údajů</h3>
+<p>1. Správce uchovává osobní údaje</p>
+<ul><li>po dobu nezbytnou k výkonu práce vyplývajících ze smluvního vztahu mezi Vámi a správcem a uplatňování nároků z těchto smluvních vztahů (po dobu 15 let od ukončení smluvního vztahu).</li>
+<li>po dobu, než je odvolán souhlas se zpracováním osobních údajů pro účely marketingu, jsou-li osobní údaje zpracovávány na základě souhlasu.</li></ul>
+<p>2. Po uplynutí doby uchovávání osobních údajů správce osobní údaje vymaže.</p>
+<h3>IV. Vaše práva</h3>
+<p>Za podmínek stanovených v GDPR máte</p>
+<ul><li>právo na přístup ke svým osobním údajům dle čl. 15 GDPR,</li>
+<li>právo opravu osobních údajů dle čl. 16 GDPR, popřípadě omezení zpracování dle čl. 18 GDPR,</li>
+<li>právo na výmaz osobních údajů dle čl. 17 GDPR,</li>
+<li>právo vznést námitku proti zpracování dle čl. 21 GDPR,</li>
+<li>právo na přenositelnost údajů dle čl. 20 GDPR,</li>
+<li>právo odvolat souhlas se zpracováním písemně nebo elektronicky na adresu nebo email správce uvedený na těchto stránkách</li></ul>
+<h3>V. Služby třetích stran</h3>
+<ul><li><b>Google</b> – z Google tabulky se na stránky načítá volný termín a popisy zakázek.</li>
+<li><b>SociableKit</b> – zobrazuje na stránkách recenze z Googlu.</li>
+<li><b>YouTube (Google)</b> – zobrazuje náhledy a po kliknutí přehrává má videa.</li>
+<li><b>E-mail (Gmail od společnosti Google)</b> – přes něj přijímám poptávky z formuláře.</li></ul>
+<p>Při načtení stránek mohou tyto služby získat technické údaje, například IP adresu a informace o prohlížeči, a případně ukládat soubory cookies. Řídí se vlastními zásadami ochrany soukromí.</p>
+<h3>VI. Závěrečná ustanovení</h3>
+<p>1. Odesláním objednávky z internetového objednávkového formuláře potvrzujete, že jste seznámen/a s podmínkami ochrany osobních údajů a že je v celém rozsahu přijímáte.</p>
+<p>2. Správce je oprávněn tyto podmínky změnit. Nejnovější verze je vždy zveřejněna na těchto stránkách.</p>
+<p>Tyto podmínky nabývají účinnosti dnem 1. 2. 2025.</p>
+</dialog>
+
+
+<script>
+// Termín z Google tabulky (načítá se jako skript, funguje i ze souboru v počítači)
+const TABULKA_ID = "1EgBhzcuwD_YG2N9FLR-dKISmCO7IVc_vyXmcIWpPLiU";
+
+// hláška se ukáže jen při otevření ze souboru, zákazníci ji neuvidí
+function diag(zprava) {
+  if (location.protocol === "file:") document.getElementById("termin").textContent = "Test: " + zprava;
+}
+
+function zobrazTermin(odpoved) {
+  if (odpoved.status === "error") return diag("tabulka vrátila chybu");
+  const bunky = odpoved.table.rows.flatMap(r => r.c)
+    .filter(c => c && c.v != null)
+    .map(c => String(c.f || c.v).trim());
+  const datum = bunky.find(t => /\d{1,2}\.\s*(\d|\p{L})/u.test(t)) || bunky[0];
+  if (datum) document.getElementById("termin").textContent = "Nejbližší volný termín: " + datum;
+  else diag("tabulka je prázdná");
+}
+
+const skript = document.createElement("script");
+skript.src = "https://docs.google.com/spreadsheets/d/" + TABULKA_ID + "/gviz/tq?headers=0&tqx=responseHandler:zobrazTermin";
+skript.onerror = () => diag("tabulku se nepodařilo načíst, zkontrolujte sdílení");
+document.body.appendChild(skript);
+
+function diagZakazky(zprava) {
+  if (location.protocol !== "file:") return;
+  const p = document.createElement("p");
+  p.textContent = "Test: " + zprava;
+  document.getElementById("zakazky").appendChild(p);
+}
+
+// obal s šipkami vlevo a vpravo
+function sipkami(pas) {
+  const obal = document.createElement("div");
+  obal.className = "obal";
+  obal.appendChild(pas);
+  [["‹", -1, "Předchozí fotka"], ["›", 1, "Další fotka"]].forEach(([znak, smer, popisek]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sipka " + (smer < 0 ? "vlevo" : "vpravo");
+    b.textContent = znak;
+    b.setAttribute("aria-label", popisek);
+    b.onclick = () => pas.scrollBy({ left: smer * pas.clientWidth, behavior: "smooth" });
+    obal.appendChild(b);
+  });
+  return obal;
+}
+
+// zvětšené zobrazení po kliknutí
+function zvetsit(zdroj, vybrana) {
+  const okno = document.createElement("dialog");
+  const pas = document.createElement("div");
+  pas.className = "fotky";
+  [...zdroj.children].forEach(f => {
+    const velka = new Image();
+    velka.alt = f.alt;
+    velka.loading = "lazy";
+    velka.src = f.dataset.velka;
+    pas.appendChild(velka);
+  });
+  const zavrit = document.createElement("button");
+  zavrit.type = "button";
+  zavrit.className = "zavrit";
+  zavrit.textContent = "✕";
+  zavrit.setAttribute("aria-label", "Zavřít");
+  zavrit.onclick = () => okno.close();
+  okno.onclose = () => okno.remove();
+  okno.append(sipkami(pas), zavrit);
+  document.body.appendChild(okno);
+  okno.showModal();
+  pas.scrollLeft = [...zdroj.children].indexOf(vybrana) * pas.clientWidth;
+}
+
+// Zakázky: list "Zakázky" v tabulce (A = název složky, B = popis)
+function zobrazZakazky(odpoved) {
+  if (odpoved.status === "error") return diagZakazky("list Zakázky se nepodařilo přečíst");
+  const radky = odpoved.table.rows.map(r => r.c.map(c => c && c.v != null ? String(c.f || c.v).trim() : ""));
+  if (radky.length && /^\s*složk/i.test(radky[0][0])) radky.shift();
+  if (!radky.some(r => r[0])) return diagZakazky("v listu Zakázky není ve sloupci A žádný název složky");
+  // popis může být v kterémkoli sloupci za A, případně na řádku pod názvem
+  const seznam = [];
+  radky.forEach(([slozka, ...zbytek]) => {
+    const popis = zbytek.filter(Boolean).join("\n");
+    if (slozka) seznam.push({ slozka, popis });
+    else if (popis && seznam.length) seznam[seznam.length - 1].popis += "\n" + popis;
+  });
+  // nejnovější (dole v tabulce) jdou první; hlavní stránka ukáže jen 3
+  seznam.reverse();
+  if (!window.VSECHNY) seznam.splice(3);
+  seznam.forEach(({ slozka, popis }) => {
+    if (!slozka) return;
+    const blok = document.createElement("article");
+    blok.className = "k zak";
+    const nadpis = document.createElement("h3");
+    nadpis.textContent = slozka;
+    const fotky = document.createElement("div");
+    fotky.className = "fotky";
+    const text = document.createElement("p");
+    text.textContent = popis.trim();
+    blok.append(nadpis, sipkami(fotky), text);
+    document.getElementById("zakazky").appendChild(blok);
+    // fotky se začnou stahovat, až se karta přiblíží na obrazovku
+    new IntersectionObserver((z, o) => {
+      if (z.some(x => x.isIntersecting)) { o.disconnect(); nactiFotku(fotky, slozka, 1, 0); }
+    }, { rootMargin: "300px" }).observe(blok);
+  });
+}
+
+// zkouší male/1.jpg (náhled), když chybí, vezme 1.jpg
+function nactiFotku(kam, slozka, cislo, typ, bezNahledu) {
+  const typy = ["jpg", "jpeg", "png", "JPG"];
+  if (cislo > 20) return;
+  if (typ >= typy.length) {
+    if (cislo === 1) diagZakazky("nenašel jsem fotku „Fotky zakázky/" + slozka + "/1.jpg“");
+    return;
+  }
+  const cesta = "Fotky%20zak%C3%A1zky/" + encodeURIComponent(slozka) + "/";
+  const soubor = cislo + "." + typy[typ];
+  const img = new Image();
+  img.alt = slozka;
+  img.dataset.velka = cesta + soubor;
+  img.onload = () => { img.onclick = () => zvetsit(kam, img); kam.appendChild(img); nactiFotku(kam, slozka, cislo + 1, 0); };
+  img.onerror = () => bezNahledu ? nactiFotku(kam, slozka, cislo, typ + 1) : nactiFotku(kam, slozka, cislo, typ, true);
+  img.src = cesta + (bezNahledu ? "" : "male/") + soubor;
+}
+
+const zak = document.createElement("script");
+zak.src = "https://docs.google.com/spreadsheets/d/" + TABULKA_ID + "/gviz/tq?sheet=" + encodeURIComponent("Zakázky") + "&headers=0&tqx=responseHandler:zobrazZakazky";
+zak.onerror = () => diagZakazky("tabulku se nepodařilo načíst");
+document.body.appendChild(zak);
+
+// Loga firem ze složky "Loga firem": 1.png, 2.png, 3.jpg, …
+function nactiLogo(cislo, typ) {
+  const typy = ["png", "jpg", "jpeg", "svg"];
+  if (cislo > 30) return;
+  if (typ >= typy.length) {
+    if (cislo === 1 && location.protocol === "file:") document.getElementById("loga").textContent = "Test: nenašel jsem „Loga firem/1.png“";
+    return;
+  }
+  const img = new Image();
+  img.alt = "Logo spolupracující firmy";
+  img.onload = () => { document.getElementById("loga").appendChild(img); nactiLogo(cislo + 1, 0); };
+  img.onerror = () => nactiLogo(cislo, typ + 1);
+  img.src = "Loga%20firem/" + cislo + "." + typy[typ];
+}
+nactiLogo(1, 0);
+
+// Videa: list "Videa" v tabulce (A = odkaz na YouTube, B = popisek)
+function zobrazVidea(odpoved) {
+  if (odpoved.status === "error") return;
+  // nejnovější (dole v tabulce) jdou první; hlavní stránka ukáže jen 3
+  let radky = odpoved.table.rows.filter(r => r.c[0] && /youtu/.test(r.c[0].v)).reverse();
+  if (!window.VSECHNY) radky = radky.slice(0, 3);
+  radky.forEach(r => {
+    const [odkaz, popisek] = r.c.map(c => c && c.v != null ? String(c.v).trim() : "");
+    const id = (odkaz || "").match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);
+    if (!id) return;
+    const karta = document.createElement("figure");
+    const tlacitko = document.createElement("button");
+    tlacitko.type = "button";
+    tlacitko.setAttribute("aria-label", "Přehrát video " + (popisek || ""));
+    const nahled = document.createElement("img");
+    nahled.src = "https://i.ytimg.com/vi/" + id[1] + "/hqdefault.jpg";
+    nahled.alt = "";
+    nahled.loading = "lazy";
+    tlacitko.appendChild(nahled);
+    tlacitko.onclick = () => {
+      const video = document.createElement("iframe");
+      video.src = "https://www.youtube-nocookie.com/embed/" + id[1] + "?autoplay=1";
+      video.title = popisek || "Video";
+      video.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+      video.referrerPolicy = "strict-origin-when-cross-origin";
+      tlacitko.replaceWith(video);
+    };
+    const text = document.createElement("figcaption");
+    text.textContent = popisek || "";
+    karta.append(tlacitko, text);
+    document.getElementById("videa").appendChild(karta);
+  });
+}
+const vid = document.createElement("script");
+vid.src = "https://docs.google.com/spreadsheets/d/" + TABULKA_ID + "/gviz/tq?sheet=Videa&headers=0&tqx=responseHandler:zobrazVidea";
+document.body.appendChild(vid);
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const telo = `Jméno: ${d.get("jmeno")}\nTelefon: ${d.get("telefon")}\n\n${d.get("zprava")}`;
+  location.href = "mailto:prasil.martin@gmail.com?subject=" + encodeURIComponent("Poptávka výmalby") + "&body=" + encodeURIComponent(telo);
+});
+</script>
+</body>
+</html>
