@@ -130,12 +130,6 @@ label{display:block;margin-top:18px;font-weight:700;color:#305885}
 #recenze .sk-ww-google-reviews{max-height:420px;overflow-y:auto;border-radius:16px}
 .certifikat{display:block;max-width:280px;margin:24px auto 0;text-align:center;font-size:15px;font-weight:600}
 .certifikat img{display:block;width:100%;margin-bottom:8px;border-radius:12px;box-shadow:0 14px 28px -16px #30588588}
-footer{max-width:none;margin:0;padding:18px 12px;background:#dae5f2;text-align:center;font-size:14px}
-footer div{display:flex;flex-wrap:wrap;justify-content:center;column-gap:16px}
-footer div:first-child{font-size:15px;font-weight:700;margin-bottom:4px}
-footer a{color:#305885;text-decoration:none;padding:3px 0}
-footer span{color:#4a5560;padding:3px 0}
-footer div:last-child a{text-decoration:underline}
 .uvod{font-size:22px;line-height:1.55;text-align:center;margin-top:8px}
 body{overflow-x:clip}
 section>h2{margin:0 calc(50% - 50vw) 24px;padding:14px 20px;text-align:center;color:#1d3a5c;background:linear-gradient(90deg,transparent,#8fb0e3 30%,#8fb0e3 70%,transparent)}
@@ -176,19 +170,16 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
 .kontakty a{color:#1c2529;text-decoration:none}
 #f{border-radius:28px;border:1px solid #dae5f2;background:#fff;padding:24px}
 @media(min-width:800px){.poptavka{grid-template-columns:1fr 1.25fr;align-items:start;gap:48px}}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:#fff;border-top:3px solid #dae5f2;padding:22px 24px;text-align:left}
-footer div,footer div:first-child,footer div:last-child{display:block;margin:0;font-weight:400}
-footer .znacka{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#4a5560}
-footer .znacka img{width:34px;height:auto}
-footer .udaje{font-size:14px;color:#6b7785}
-@media(min-width:800px){footer .udaje{text-align:right}}
-footer .znacka{flex-wrap:wrap;row-gap:4px}
-footer .adresa{font-size:14px;font-weight:400;color:#6b7785;border-left:2px solid #548dc4;padding-left:12px;margin-left:2px}
-footer .udaje i{font-style:normal;margin:0 8px}
-@media(max-width:799px){footer{flex-direction:column;justify-content:center;text-align:center}footer .znacka{justify-content:center}footer .adresa{flex-basis:100%;border:0;padding:0;margin:0;text-align:center}}
-footer .adresa{display:flex;align-items:center;border:0;padding:0;margin:0}
-footer .adresa::before{content:"";width:2px;height:1.2em;background:#548dc4;margin:0 22px 0 12px}
-@media(max-width:799px){footer .adresa{justify-content:center;margin-top:6px}footer .adresa::before{display:none}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:none;margin:0;padding:20px 14px;background:#fff;border-top:3px solid #dae5f2;line-height:1.5}
+.zn{display:flex;align-items:center;gap:10px;min-width:0}
+.zn img{width:40px;height:auto;flex:none}
+.zn b,.zn span,.ud span,.ud a{display:block;font-size:13px;color:#6b7785}
+.zn b{font-size:15px;color:#1c2529}
+.ud{text-align:right;flex:none}
+.ud a{color:#305885}
+@media(min-width:800px){footer{padding:22px 24px}.zn b{font-size:16px}.zn span,.ud span,.ud a{font-size:14px}}
+@media(max-width:799px){footer{gap:8px;padding:18px 10px}.zn{gap:8px}.zn img{width:32px}.zn span,.ud span,.ud a{font-size:11.5px}.zn b{font-size:14px}}
+@media(min-width:370px){.zn span{white-space:nowrap}.zn wbr{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "Malíř Martin", "url": "https://prasilmartin-lab.github.io/malirmartin/", "image": "https://prasilmartin-lab.github.io/malirmartin/nahled.jpg", "logo": "https://prasilmartin-lab.github.io/malirmartin/logo.png", "telephone": "+420704738111", "email": "prasil.martin@gmail.com", "description": "Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.", "areaServed": "Plzeň a okolí", "identifier": "IČO 75909821"}</script>
 </head>
@@ -272,8 +263,8 @@ footer .adresa::before{content:"";width:2px;height:1.2em;background:#548dc4;marg
 </section>
 
 <footer>
-  <div class="znacka"><img src="logo.png" alt="" onerror="this.remove()">Martin Prášil<span class="adresa">K Osnici 1253, 252 42 Jesenice</span></div>
-  <div class="udaje">IČO 75909821<i>·</i><a href="#" onclick="document.getElementById('gdpr').showModal();return false">Ochrana osobních údajů</a></div>
+  <div class="zn"><img src="logo.png" alt="" onerror="this.remove()"><div><b>Martin Prášil</b><span>K Osnici 1253, <wbr>252 42 Jesenice</span></div></div>
+  <div class="ud"><span>IČO 75909821</span><a href="#" onclick="document.getElementById('gdpr').showModal();return false">Ochrana osobních údajů</a></div>
 </footer>
 
 <dialog id="gdpr">
