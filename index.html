@@ -144,6 +144,30 @@ h1::after{margin-left:auto;margin-right:auto}
 section>h2{background:linear-gradient(90deg,#8fb0e3 0%,#8fb0e3 25%,transparent 100%)}
 section>h2{-webkit-mask-image:linear-gradient(transparent,#000 4px,#000 calc(100% - 4px),transparent);mask-image:linear-gradient(transparent,#000 4px,#000 calc(100% - 4px),transparent)}
 section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90deg,#dae5f2 0%,#dae5f2 25%,transparent 100%)}
+#postup .g{display:flex;flex-direction:column;gap:0;max-width:420px;margin:auto;padding:18px 20px;background:#fff;border-radius:20px;box-shadow:0 14px 28px -16px #30588566}
+#postup .g .k{display:flex;align-items:center;gap:16px;position:relative;margin:0;padding:8px 0;background:none;border:0;box-shadow:none;border-radius:0;text-align:left;font-size:17px}
+#postup .g .k svg{flex:none;width:48px;height:48px;margin:0;padding:10px;border:2px solid #548dc4;border-radius:50%;background:#fff;stroke-width:1.5;position:relative;z-index:1}
+#postup .g .k:not(:last-child)::after{content:"";position:absolute;left:23px;top:calc(50% + 24px);height:calc(100% - 48px);width:2px;background:#548dc4}
+@media(min-width:700px){
+#postup .g{flex-direction:row;max-width:none;padding:22px 10px}
+#postup .g .k{flex:1;flex-direction:column;justify-content:flex-start;gap:10px;padding:0 6px;text-align:center;font-size:15px;line-height:1.35}
+#postup .g .k:not(:last-child)::after{left:calc(50% + 24px);top:23px;width:calc(100% - 48px);height:2px}
+}
+.vsechny>summary{text-align:center;color:#305885;font-size:19px}
+.vsechny[open]>summary{margin-bottom:14px}
+.vsechny details{box-shadow:none;border:1px solid #dae5f2;background:#fff}
+.vsechny,.vsechny[open]{background:none;border:0;box-shadow:none;padding:0;margin:0}
+.vsechny>summary,.vsechny[open]>summary{list-style:none;margin:0 calc(50% - 50vw);padding:14px 20px;text-align:center;background:linear-gradient(90deg,#dae5f2 0%,#dae5f2 25%,transparent 100%)}
+.vsechny>summary::-webkit-details-marker{display:none}
+.vsechny>summary h2{margin:0;color:#1d3a5c}
+.vsechny h2 span::after{content:"zobrazit ▾"}
+.vsechny[open] h2 span::after{content:"skrýt ▴"}
+.vsechny[open]>summary{margin-bottom:24px}
+.vsechny h2{display:flex;align-items:center;justify-content:center;gap:14px}
+.vsechny h2 span,.vsechny[open] h2 span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#305885;box-shadow:0 8px 16px -8px #305885;transition:rotate .25s}
+.vsechny h2 span::after,.vsechny[open] h2 span::after{content:"";width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg;translate:0 -3px}
+.vsechny[open] h2 span{rotate:180deg}
+.vsechny>summary:hover h2 span{background:#548dc4}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "Malíř Martin", "url": "https://prasilmartin-lab.github.io/malirmartin/", "image": "https://prasilmartin-lab.github.io/malirmartin/nahled.jpg", "logo": "https://prasilmartin-lab.github.io/malirmartin/logo.png", "telephone": "+420704738111", "email": "prasil.martin@gmail.com", "description": "Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.", "areaServed": "Plzeň a okolí", "identifier": "IČO 75909821"}</script>
 </head>
@@ -151,7 +175,7 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
 <div id="banner">
   <div id="termin">Volné termíny výmalby: zavolejte 704 738 111</div>
   <div class="akce"><a class="btn" href="tel:+420704738111">Zavolat 704 738 111</a><a class="btn o" href="#formular">Formulář</a></div>
-  <nav class="menu" aria-label="Části stránky"><a href="#postup">Postup</a><a href="#realizace">Zakázky</a><a href="#firmy">Spolupráce</a><a href="#otazky">Otázky</a></nav>
+  <nav class="menu" aria-label="Části stránky"><a href="#postup">Postup</a><a href="#realizace">Zakázky</a><a href="#firmy">Spolupráce</a><a href="#otazky" onclick="document.getElementById('seznam-otazek').open=true">Otázky</a></nav>
 </div>
 
 <header>
@@ -195,7 +219,7 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
 </section>
 
 <section id="otazky">
-  <h2>Časté otázky</h2>
+  <details class="vsechny" id="seznam-otazek"><summary><h2>Časté otázky<span aria-hidden="true"></span></h2></summary>
   <details><summary>Jak rychle můžete přijet?</summary><p>Nejbližší volný termín pravidelně zveřejňujeme na našich webových stránkách. Pokud to bude alespoň trochu možné, vždy se vám pokusíme vyjít vstříc.</p></details>
   <details><summary>Jak dlouho trvá výmalba 3+kk?</summary><p>Doba výmalby závisí především na stavu bytu. U standardního a dobře udržovaného bytu obvykle práce trvají přibližně 2 dny. Pokud jsou potřeba rozsáhlejší opravy, například vyspravení většího množství děr, opravy velkých prasklin, škrábání starých vrstev nebo odstranění zatečenin, může se výmalba protáhnout na 3 dny i déle.</p></details>
   <details><summary>Můžu v bytě zůstat během malování?</summary><p>Ve většině případů klienti během prací odcházejí a nechávají nám klíče. A skutečně nejlepší pocit bývá, když se vrátíte do již vymalovaného a uklizeného prostoru. Pokud v bytě ale potřebujete zůstat, je to samozřejmě možné, jen prosím počítejte s omezeným komfortem během prací.</p></details>
@@ -203,6 +227,7 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
   <details><summary>Stěhování nábytku – kdo ho zajišťuje?</summary><p>Pokud nemáte nikoho, kdo by vám s přesunem nábytku pomohl, můžete si tuto službu objednat u nás a my vše zařídíme.</p></details>
   <details><summary>Jak se počítá plocha výmalby?</summary><p>Stručně řečeno podle plochy stěn a stropů, které je potřeba vymalovat.</p><p>Příklad výpočtu: plochu stěn obdélníkového pokoje o velikosti 5 × 4 m a výšce 2,6 m spočítám následovně: 2 × (5 + 4) = 18 m × 2,6 = 46,8 m². Ještě musím přičíst plochu stropu: 46,8 + (5 × 4) = 66,8 m².</p><p><b>Odečítají se okna a dveře?</b> Odpověď zní: částečně. Otvory (okna, dveře, výklenky) do 4 m² se neodečítají. U větších než 4 m² se odečítá pouze plocha přesahující 4 m².</p><p>Proč? Tento způsob výpočtu je standardizovaný a zohledňuje pracnost malířských prací. Obmalování, přesné ořezání a zakrývání otvorů a nepohyblivého nábytku je časově náročnější než malování celé stěny. Tyto práce by při odečítání všech ploch nebyly započítány.</p><p><b>Tip na závěr:</b> Počítání stěnové plochy je časově náročnější. Standardně stačí uvést podlahovou plochu. Cena podlahové plochy a stěnové plochy vychází velmi podobně. A pokud se vám to jednoduše měřit nechce, plochu prostě odhadněte a my na místě vše profesionálně přeměříme.</p></details>
   <details><summary>Je potřeba barvu škrábat?</summary><p>Staré nátěry mohou být zvětralé, křídovat, praskat nebo se loupat. Na takovém podkladu nová barva špatně drží.</p><p><b>Udělejte zkoušku přilnavosti:</b></p><ul><li>Navlhčete malou plochu zdi houbičkou a po pár minutách zkuste starý nátěr setřít rukou.</li><li>Pokud jde barva snadno dolů, nebo se odlupuje, je potřeba ji odstranit.</li></ul><p><b>Sledujte praskliny a odlupování:</b> pokud jsou ve staré malbě bubliny, musí se odstranit až na pevný podklad.</p><p><b>Zkontrolujte počet vrstev:</b> pokud je na zdi příliš mnoho vrstev starých nátěrů, je lepší vše škrábnout až na štuk.</p><p><b>Kdy škrábat nemusíte?</b> Pokud je stávající malba soudržná bez odlupování, bez prasklin a pevně přilne i po navlhčení, stačí jen zbavit pavučin a napenetrovat. To zlepší přilnavost nové barvy a sjednotí savost podkladu.</p><p>Tip: Pokud si nejste jistí, rádi vám přijedeme poradit a navrhneme správný postup přímo pro váš interiér. Kontaktujte mě a nechte přípravu i malování na nás.</p></details>
+  </details>
 </section>
 
 <section id="formular">
