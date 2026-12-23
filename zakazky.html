@@ -140,6 +140,27 @@ h1::after{margin-left:auto;margin-right:auto}
 section>h2{background:linear-gradient(90deg,#8fb0e3 0%,#8fb0e3 25%,transparent 100%)}
 section>h2{-webkit-mask-image:linear-gradient(transparent,#000 4px,#000 calc(100% - 4px),transparent);mask-image:linear-gradient(transparent,#000 4px,#000 calc(100% - 4px),transparent)}
 section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90deg,#dae5f2 0%,#dae5f2 25%,transparent 100%)}
+#formular{max-width:960px}
+.poptavka{display:grid;gap:28px}
+.kontakty dt{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6b7785;margin-top:18px}
+.kontakty dt:first-child{margin-top:0}
+.kontakty dd{margin:2px 0 0;font-size:21px;font-weight:700;overflow-wrap:anywhere}
+.kontakty a{color:#1c2529;text-decoration:none}
+#f{border-radius:28px;border:1px solid #dae5f2;background:#fff;padding:24px}
+@media(min-width:800px){.poptavka{grid-template-columns:1fr 1.25fr;align-items:start;gap:48px}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:#fff;border-top:3px solid #dae5f2;padding:22px 24px;text-align:left}
+footer div,footer div:first-child,footer div:last-child{display:block;margin:0;font-weight:400}
+footer .znacka{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#4a5560}
+footer .znacka img{width:34px;height:auto}
+footer .udaje{font-size:14px;color:#6b7785}
+@media(min-width:800px){footer .udaje{text-align:right}}
+footer .znacka{flex-wrap:wrap;row-gap:4px}
+footer .adresa{font-size:14px;font-weight:400;color:#6b7785;border-left:2px solid #548dc4;padding-left:12px;margin-left:2px}
+footer .udaje i{font-style:normal;margin:0 8px}
+@media(max-width:799px){footer{flex-direction:column;justify-content:center;text-align:center}footer .znacka{justify-content:center}footer .adresa{flex-basis:100%;border:0;padding:0;margin:0;text-align:center}}
+footer .adresa{display:flex;align-items:center;border:0;padding:0;margin:0}
+footer .adresa::before{content:"";width:2px;height:1.2em;background:#548dc4;margin:0 22px 0 12px}
+@media(max-width:799px){footer .adresa{justify-content:center;margin-top:6px}footer .adresa::before{display:none}}
 </style>
 </head>
 <body class="vse">
@@ -169,6 +190,12 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
 
 <section id="formular">
   <h2>Odhad zdarma</h2>
+  <div class="poptavka">
+  <dl class="kontakty">
+    <dt>Telefon</dt><dd><a href="tel:+420704738111">+420 704 738 111</a></dd>
+    <dt>E-mail</dt><dd><a href="mailto:prasil.martin@gmail.com">prasil.martin@gmail.com</a></dd>
+    <dt>Působnost</dt><dd>Plzeň a okolí</dd>
+  </dl>
   <form id="f">
     <input name="jmeno" placeholder="Jméno" aria-label="Jméno" required>
     <input name="telefon" type="tel" placeholder="Telefon" aria-label="Telefon" required>
@@ -178,11 +205,12 @@ section>h2{-webkit-mask-image:none;mask-image:none;background:linear-gradient(90
     <p class="foto-tip"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#305885" stroke-width="1.8" style="vertical-align:-5px;margin-right:6px" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Budu rád za fotky.</b> Přiložte je prosím do e-mailu, který se otevře, a odešlete.</p>
     <button class="btn">Připravit e-mail</button>
   </form>
+  </div>
 </section>
 
 <footer>
-  <div><a href="tel:+420704738111">704 738 111</a><a href="mailto:prasil.martin@gmail.com">prasil.martin@gmail.com</a></div>
-  <div><span>Plzeň a okolí</span><span>IČO 759 098 21</span><a href="#" onclick="document.getElementById('gdpr').showModal();return false">Ochrana údajů</a></div>
+  <div class="znacka"><img src="logo.png" alt="" onerror="this.remove()">Martin Prášil<span class="adresa">K Osnici 1253, 252 42 Jesenice</span></div>
+  <div class="udaje">IČO 75909821<i>·</i><a href="#" onclick="document.getElementById('gdpr').showModal();return false">Ochrana osobních údajů</a></div>
 </footer>
 
 <dialog id="gdpr">
