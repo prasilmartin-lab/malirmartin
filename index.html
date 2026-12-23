@@ -180,6 +180,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 @media(min-width:800px){footer{padding:22px 24px}.zn b{font-size:16px}.zn span,.ud span,.ud a{font-size:14px}}
 @media(max-width:799px){footer{gap:8px;padding:18px 10px}.zn{gap:8px}.zn img{width:32px}.zn span,.ud span,.ud a{font-size:11.5px}.zn b{font-size:14px}}
 @media(min-width:370px){.zn span{white-space:nowrap}.zn wbr{display:none}}
+#firmy,#otazky{padding-top:8px;padding-bottom:8px}
+#formular{padding-top:8px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "Malíř Martin", "url": "https://prasilmartin-lab.github.io/malirmartin/", "image": "https://prasilmartin-lab.github.io/malirmartin/nahled.jpg", "logo": "https://prasilmartin-lab.github.io/malirmartin/logo.png", "telephone": "+420704738111", "email": "prasil.martin@gmail.com", "description": "Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.", "areaServed": "Plzeň a okolí", "identifier": "IČO 75909821"}</script>
 </head>
@@ -187,7 +189,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <div id="banner">
   <div id="termin">Volné termíny výmalby: zavolejte 704 738 111</div>
   <div class="akce"><a class="btn" href="tel:+420704738111">Zavolat 704 738 111</a><a class="btn o" href="#formular">Formulář</a></div>
-  <nav class="menu" aria-label="Části stránky"><a href="#postup">Postup</a><a href="#realizace">Zakázky</a><a href="#firmy">Spolupráce</a><a href="#otazky" onclick="document.getElementById('seznam-otazek').open=true">Otázky</a></nav>
+  <nav class="menu" aria-label="Části stránky"><a href="#postup">Postup</a><a href="#realizace">Zakázky</a><a href="#firmy" onclick="document.getElementById('seznam-firem').open=true">Spolupráce</a><a href="#otazky" onclick="document.getElementById('seznam-otazek').open=true">Otázky</a></nav>
 </div>
 
 <header>
@@ -225,9 +227,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 </section>
 
 <section id="firmy">
-  <h2>Spolupracuji</h2>
+  <details class="vsechny" id="seznam-firem"><summary><h2>Spolupracuji<span aria-hidden="true"></span></h2></summary>
   <div id="loga"></div>
   <a class="certifikat" href="Loga%20firem/certifikat.pdf" target="_blank" rel="noopener"><img src="Loga%20firem/certifikat.jpg" alt="Certifikát o používání barev Stachema" loading="lazy">Zobrazit certifikát Stachema</a>
+  </details>
 </section>
 
 <section id="otazky">
