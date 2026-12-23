@@ -118,6 +118,8 @@ label{display:block;margin-top:18px;font-weight:700;color:#274484}
 .vse #videa{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}
 #recenze{padding-top:24px;padding-bottom:24px}
 #recenze .sk-ww-google-reviews{max-height:420px;overflow-y:auto;border-radius:16px}
+.certifikat{display:block;max-width:280px;margin:24px auto 0;text-align:center;font-size:15px;font-weight:600}
+.certifikat img{display:block;width:100%;margin-bottom:8px;border-radius:12px;box-shadow:0 14px 28px -16px #27448488}
 </style>
 </head>
 <body>
@@ -165,6 +167,7 @@ label{display:block;margin-top:18px;font-weight:700;color:#274484}
 <section id="firmy">
   <h2>Spolupracuji</h2>
   <div id="loga"></div>
+  <a class="certifikat" href="Loga%20firem/certifikat.pdf" target="_blank" rel="noopener"><img src="Loga%20firem/certifikat.jpg" alt="Certifikát o používání barev Stachema" loading="lazy">Zobrazit certifikát Stachema</a>
 </section>
 
 <section id="otazky">
@@ -341,21 +344,26 @@ function zobrazZakazky(odpoved) {
 }
 
 // zkouší male/1.jpg (náhled), když chybí, vezme 1.jpg
-function nactiFotku(kam, slozka, cislo, typ, bezNahledu) {
-  const typy = ["jpg", "jpeg", "png", "JPG"];
+// k = způsob zápisu háčků a čárek v názvech složek (Mac je ukládá jinak než web)
+function nactiFotku(kam, slozka, cislo, typ, bezNahledu, k = 0) {
+  const typy = ["jpg", "jpeg", "png", "JPG", "JPEG", "PNG"];
+  const tvary = ["NFC", "NFD"];
+  const cesty = [...new Set(tvary.flatMap(a => tvary.map(b =>
+    encodeURIComponent("Fotky zakázky".normalize(a)) + "/" + encodeURIComponent(slozka.normalize(b)) + "/")))];
   if (cislo > 20) return;
   if (typ >= typy.length) {
-    if (cislo === 1) diagZakazky("nenašel jsem fotku „Fotky zakázky/" + slozka + "/1.jpg“");
+    if (cislo > 1) return;
+    if (k + 1 < cesty.length) return nactiFotku(kam, slozka, 1, 0, false, k + 1);
+    diagZakazky("nenašel jsem fotku „Fotky zakázky/" + slozka + "/1.jpg“");
     return;
   }
-  const cesta = "Fotky%20zak%C3%A1zky/" + encodeURIComponent(slozka) + "/";
   const soubor = cislo + "." + typy[typ];
   const img = new Image();
   img.alt = slozka;
-  img.dataset.velka = cesta + soubor;
-  img.onload = () => { img.onclick = () => zvetsit(kam, img); kam.appendChild(img); nactiFotku(kam, slozka, cislo + 1, 0); };
-  img.onerror = () => bezNahledu ? nactiFotku(kam, slozka, cislo, typ + 1) : nactiFotku(kam, slozka, cislo, typ, true);
-  img.src = cesta + (bezNahledu ? "" : "male/") + soubor;
+  img.dataset.velka = cesty[k] + soubor;
+  img.onload = () => { img.onclick = () => zvetsit(kam, img); kam.appendChild(img); nactiFotku(kam, slozka, cislo + 1, 0, false, k); };
+  img.onerror = () => bezNahledu ? nactiFotku(kam, slozka, cislo, typ + 1, false, k) : nactiFotku(kam, slozka, cislo, typ, true, k);
+  img.src = cesty[k] + (bezNahledu ? "" : "male/") + soubor;
 }
 
 const zak = document.createElement("script");
