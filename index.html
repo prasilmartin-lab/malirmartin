@@ -276,6 +276,8 @@ section:is(#postup,#realizace,#formular)>h2,section .vsechny>summary,section .vs
 #videa{padding:4px 4px 30px}
 #videa figure{margin:0;padding:14px;background:#ffffff9e;border:1px solid #fff;border-radius:18px;box-shadow:0 14px 28px -16px #30588566,0 2px 5px #30588514;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media(min-width:900px){header{max-width:1160px;padding-left:14px;padding-right:14px}}
+#banner #termin{background:transparent}
+.menu a.zde{background:#305885;color:#fff}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "Malíř Martin", "url": "https://prasilmartin-lab.github.io/malirmartin/", "image": "https://prasilmartin-lab.github.io/malirmartin/nahled.jpg", "logo": "https://prasilmartin-lab.github.io/malirmartin/logo.png", "telephone": "+420704738111", "email": "prasil.martin@gmail.com", "description": "Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.", "areaServed": "Plzeň a okolí", "identifier": "IČO 75909821"}</script>
 </head>
@@ -601,6 +603,25 @@ if ("IntersectionObserver" in window) {
   }), { rootMargin: "0px 0px -50px 0px" });
   document.querySelectorAll("section>h2, section>details, #postup .g, #zakazky, #videa, .certifikat, .kontakty, #f>*").forEach(e => { e.classList.add("rv"); hlidac.observe(e); });
 }
+</script>
+<script>
+// v menu zvýrazní část stránky, kde návštěvník právě je
+(function () {
+  const odkazy = [...document.querySelectorAll('.menu a[href^="#"]')];
+  const casti = [...document.querySelectorAll("section[id]")];
+  let ceka = false;
+  function oznac() {
+    ceka = false;
+    const linka = document.getElementById("banner").offsetHeight + 50;
+    let kde = "";
+    casti.forEach(c => { if (c.getBoundingClientRect().top <= linka) kde = c.id; });
+    odkazy.forEach(a => a.classList.toggle("zde", a.hash === "#" + kde));
+  }
+  const naplanuj = () => { if (!ceka) { ceka = true; requestAnimationFrame(oznac); } };
+  addEventListener("scroll", naplanuj, { passive: true });
+  addEventListener("resize", naplanuj);
+  oznac();
+})();
 </script>
 </body>
 </html>
