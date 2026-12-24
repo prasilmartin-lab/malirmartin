@@ -265,6 +265,14 @@ header .uvod{grid-area:3/1}
 header .dvojice{grid-area:4/1}
 header .foto{grid-area:1/2/5/3;align-self:end;justify-self:stretch;width:100%;height:100%;max-height:none;min-height:0;contain:size;object-fit:contain;object-position:center bottom}
 }
+section:is(#postup,#realizace,#formular)>h2,section .vsechny>summary,section .vsechny[open]>summary{background:#dae5f252;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+section:is(#postup,#realizace,#formular)>h2,section .vsechny>summary,section .vsechny[open]>summary{background:#ffffffb3}
+.akce .btn{background:#ffffff73;border:1px solid #ffffffd9;box-shadow:0 8px 20px -10px #30588580,inset 0 0 0 1px #548dc433;color:#264a73}
+@media(hover:hover){.akce .btn:hover{background:#305885;color:#fff}}
+.akce .btn:active,.akce .btn:focus-visible{background:#305885;color:#fff}
+.akce .btn{background:transparent}
+@media(hover:hover){.akce .btn:hover{background:#305885}}
+.akce .btn:active,.akce .btn:focus-visible{background:#305885}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "Malíř Martin", "url": "https://prasilmartin-lab.github.io/malirmartin/", "image": "https://prasilmartin-lab.github.io/malirmartin/nahled.jpg", "logo": "https://prasilmartin-lab.github.io/malirmartin/logo.png", "telephone": "+420704738111", "email": "prasil.martin@gmail.com", "description": "Malíř pokojů v Plzni a okolí. Výmalba bez starostí, úklid v ceně.", "areaServed": "Plzeň a okolí", "identifier": "IČO 75909821"}</script>
 </head>
@@ -473,8 +481,7 @@ function zobrazZakazky(odpoved) {
     if (slozka) seznam.push({ slozka, popis });
     else if (popis && seznam.length) seznam[seznam.length - 1].popis += "\n" + popis;
   });
-  // nejnovější (dole v tabulce) jdou první; hlavní stránka ukáže jen 3
-  seznam.reverse();
+  // pořadí podle tabulky shora; hlavní stránka ukáže první 3 řádky
   if (!window.VSECHNY) seznam.splice(3);
   seznam.forEach(({ slozka, popis }) => {
     if (!slozka) return;
@@ -542,8 +549,8 @@ nactiLogo(1, 0);
 // Videa: list "Videa" v tabulce (A = odkaz na YouTube, B = popisek)
 function zobrazVidea(odpoved) {
   if (odpoved.status === "error") return;
-  // nejnovější (dole v tabulce) jdou první; hlavní stránka ukáže jen 3
-  let radky = odpoved.table.rows.filter(r => r.c[0] && /youtu/.test(r.c[0].v)).reverse();
+  // pořadí podle tabulky shora; hlavní stránka ukáže první 3 řádky
+  let radky = odpoved.table.rows.filter(r => r.c[0] && /youtu/.test(r.c[0].v));
   if (!window.VSECHNY) radky = radky.slice(0, 3);
   radky.forEach(r => {
     const [odkaz, popisek] = r.c.map(c => c && c.v != null ? String(c.v).trim() : "");
