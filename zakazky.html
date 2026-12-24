@@ -167,6 +167,34 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .menu a+a{margin-left:4px}
 .menu{padding:2px 4px}
 .menu a{font-weight:800;padding:2px 9px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 22%,#548dc455,transparent 38%),radial-gradient(circle at 95% 55%,#30588540,transparent 40%),radial-gradient(circle at 20% 92%,#8fb6dd66,transparent 42%)}
+#banner{background:#dae5f2b8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.menu{background:#ffffffa6}
+.k,#postup .g,#f,.vsechny details,.hodnoceni{background:#ffffff9e;border:1px solid #fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#postup .g .k{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+section>h2,.vsechny>summary{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rv{opacity:0;translate:0 48px;transition:opacity .8s ease,translate .8s ease}
+.rv.on{opacity:1;translate:none}
+@keyframes vyjet{from{opacity:0;translate:0 26px}}
+header>*{animation:vyjet .8s ease backwards}
+header>:nth-child(2){animation-delay:.1s}header>:nth-child(3){animation-delay:.2s}header>:nth-child(4){animation-delay:.3s}header>:nth-child(n+5){animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}header>*{animation:none}}
+.btn,.akce .btn,.sipka,.zavrit,.certifikat,#gdpr button{background:#ffffff73;border:1px solid #ffffffd9;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 20px -10px #30588580,inset 0 0 0 1px #548dc433;color:#264a73}
+.dvojice .misto{background:#305885c2;border:1px solid #ffffff99;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#postup .g{background:#ffffff59}
+section>h2,.vsechny>summary,.vsechny[open]>summary{background:linear-gradient(90deg,#b9d0eb8c 0%,#b9d0eb8c 25%,transparent 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.certifikat{padding:12px;border-radius:18px}
+.hodnoceni strong{display:block;color:#305885;font-weight:800;margin-bottom:2px}
+.hodnoceni{background:#ffffff47}
+.dvojice .misto{background:#548dc433;color:#1d3a5c;border:1px solid #ffffffd9}
+.dvojice .misto svg{stroke:#1d3a5c}
+.rv{opacity:0;translate:0 70px;transition:opacity 1.4s ease,translate 1.4s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;translate:none}
+.kontakty.rv{translate:-60px 0}.kontakty.rv.on{translate:none}
+#f>.rv:nth-child(2){transition-delay:.12s}#f>.rv:nth-child(n+3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.rv,.kontakty.rv{opacity:1;translate:none;transition:none}}
+#banner{background:#dae5f26b;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.akce .btn{background:#ffffff26;border:1px solid #30588566;box-shadow:inset 0 1px 0 #fff}
 </style>
 </head>
 <body class="vse">
@@ -183,7 +211,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
   <p class="uvod">Zakládám si na lidském přístupu, dodržení termínu a profesionálním výsledku. Úklid v ceně.</p>
   <div class="dvojice">
     <a class="hodnoceni" href="index.html#recenze"><b>5,0</b><span><svg viewBox="0 0 128 24" role="img" aria-label="5 z 5 hvězdiček"><path transform="translate(0)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(26)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(52)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(78)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/><path transform="translate(104)" d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.500 3.400 1.300-7.200-5.300-5.100 7.300-1z"/></svg>Více než 70 recenzí na Googlu</span></a>
-    <div class="misto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Malíř pokojů v Plzni a okolí</div>
+    <div class="misto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 00-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Doporučovaný malíř v Plzni a okolí</div>
   </div>
 </header>
 
@@ -433,6 +461,15 @@ document.getElementById("f").addEventListener("submit", e => {
   const telo = `Jméno: ${d.get("jmeno")}\nTelefon: ${d.get("telefon")}\n\n${d.get("zprava")}`;
   location.href = "mailto:prasil.martin@gmail.com?subject=" + encodeURIComponent("Poptávka výmalby") + "&body=" + encodeURIComponent(telo);
 });
+</script>
+<script>
+// části stránky se postupně objevují při posouvání (bez skriptu je vše vidět)
+if ("IntersectionObserver" in window) {
+  const hlidac = new IntersectionObserver(z => z.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("on"); hlidac.unobserve(x.target); }
+  }), { rootMargin: "0px 0px -50px 0px" });
+  document.querySelectorAll("section>h2, section>details, #postup .g, #zakazky, #videa, .certifikat, .kontakty, #f>*").forEach(e => { e.classList.add("rv"); hlidac.observe(e); });
+}
 </script>
 </body>
 </html>
