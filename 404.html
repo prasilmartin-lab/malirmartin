@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stránka nenalezena – Malíř Martin</title>
+<script>
+var cesta = location.pathname;
+try { cesta = decodeURIComponent(cesta); } catch (e) {}
+cesta = cesta.normalize("NFC").replace(/\/+$/, "").toLowerCase();
+var stare = {
+  "/malir": "/",
+  "/ukazky-prace": "/zakazky.html",
+  "/časté-otázky": "/#otazky",
+  "/ochrana-osobních-údajů": "/#ochrana"
+};
+if (stare[cesta]) location.replace(stare[cesta]);
+</script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 3em 1em">
+<h1>Stránka nenalezena</h1>
+<p><a href="/">Přejít na úvodní stránku</a></p>
+</body>
+</html>
