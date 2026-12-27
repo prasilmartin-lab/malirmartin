@@ -260,6 +260,11 @@ header .foto{grid-area:1/2/5/3}}
 .kontakty a svg{flex:none}
 @media(hover:hover){.kontakty a:hover{transform:scale(1.08);background:#305885;color:#fff}}
 .kontakty a:active,.kontakty a:focus-visible{transform:scale(1.05);background:#305885;color:#fff}
+/* lišta se souhlasem cookies (vytváří ji mereni.js) */
+#cookie-lista{display:flex;align-items:center;justify-content:center;gap:8px;left:6px!important;right:6px!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important;padding:6px 10px!important;border:1px solid #fff!important;border-radius:40px!important;background:#dae5f266!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 22px -10px #1d3a5c80!important;font:600 14px/1.25 system-ui,sans-serif!important;color:#1d3a5c!important}
+#cookie-lista p{margin:0 6px 0 0!important;min-width:0;text-align:left}
+#cookie-lista button{flex:none;margin:0!important;padding:5px 14px!important;border:1px solid #30588599!important;border-radius:40px!important;background:#ffffff73!important;color:#264a73!important;font:700 13px system-ui,sans-serif!important}
+@media(max-width:699px){#cookie-lista{gap:6px}#cookie-lista p{font-size:0;margin:0!important}#cookie-lista p::after{content:"Cookies pro měření a reklamu";font-size:11.5px}#cookie-lista button{padding:6px 9px!important;font-size:12px!important}}
 </style>
 </head>
 <body class="vse">
