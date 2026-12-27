@@ -12,6 +12,7 @@
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
     document.head.appendChild(s);
+    gtag("consent", "default", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" });
     gtag("js", new Date());
     gtag("config", ID);
   }
