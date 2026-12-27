@@ -458,31 +458,32 @@ function zobrazZakazky(odpoved) {
     document.getElementById("zakazky").appendChild(blok);
     // fotky se začnou stahovat, až se karta přiblíží na obrazovku
     new IntersectionObserver((z, o) => {
-      if (z.some(x => x.isIntersecting)) { o.disconnect(); nactiFotku(fotky, slozka, 1, 0); }
+      if (z.some(x => x.isIntersecting)) { o.disconnect(); nactiFotku(fotky, slozka, 1, ""); }
     }, { rootMargin: "300px" }).observe(blok);
   });
 }
 
-// zkouší male/1.jpg (náhled), když chybí, vezme 1.jpg
-// k = způsob zápisu háčků a čárek v názvech složek (Mac je ukládá jinak než web)
-function nactiFotku(kam, slozka, cislo, typ, bezNahledu, k = 0) {
-  const typy = ["jpg", "jpeg", "png", "JPG", "JPEG", "PNG"];
-  const tvary = ["NFC", "NFD"];
+// zkouší male/N (náhled), když chybí, vezme velkou fotku N
+// první zkouší zápis, jaký vzniká při nahrání z Macu (.jpeg, háčky ve tvaru NFD)
+function nactiFotku(kam, slozka, cislo, koncovka, bezNahledu, k = 0, t = 0) {
+  const tvary = ["NFD", "NFC"];
   const cesty = [...new Set(tvary.flatMap(a => tvary.map(b =>
     encodeURIComponent("Fotky zakázky".normalize(a)) + "/" + encodeURIComponent(slozka.normalize(b)) + "/")))];
+  // u dalších fotek už jen koncovka první nalezené a jpeg / jpg
+  const typy = [...new Set(koncovka ? [koncovka, "jpeg", "jpg"] : ["jpeg", "jpg", "png", "JPG", "JPEG", "PNG"])];
   if (cislo > 20) return;
-  if (typ >= typy.length) {
+  if (t >= typy.length) {
     if (cislo > 1) return;
-    if (k + 1 < cesty.length) return nactiFotku(kam, slozka, 1, 0, false, k + 1);
-    diagZakazky("nenašel jsem fotku „Fotky zakázky/" + slozka + "/1.jpg“");
+    if (k + 1 < cesty.length) return nactiFotku(kam, slozka, 1, "", false, k + 1);
+    diagZakazky("nenašel jsem fotku „Fotky zakázky/" + slozka + "/1.jpeg“");
     return;
   }
-  const soubor = cislo + "." + typy[typ];
+  const soubor = cislo + "." + typy[t];
   const img = new Image();
   img.alt = slozka;
   img.dataset.velka = cesty[k] + soubor;
-  img.onload = () => { img.onclick = () => zvetsit(kam, img); kam.appendChild(img); nactiFotku(kam, slozka, cislo + 1, 0, false, k); };
-  img.onerror = () => bezNahledu ? nactiFotku(kam, slozka, cislo, typ + 1, false, k) : nactiFotku(kam, slozka, cislo, typ, true, k);
+  img.onload = () => { img.onclick = () => zvetsit(kam, img); kam.appendChild(img); nactiFotku(kam, slozka, cislo + 1, typy[t], false, k); };
+  img.onerror = () => bezNahledu ? nactiFotku(kam, slozka, cislo, koncovka, false, k, t + 1) : nactiFotku(kam, slozka, cislo, koncovka, true, k, t);
   img.src = cesty[k] + (bezNahledu ? "" : "male/") + soubor;
 }
 
