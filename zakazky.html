@@ -262,7 +262,7 @@ header .foto{grid-area:1/2/5/3}}
 .kontakty a:active,.kontakty a:focus-visible{transform:scale(1.05);background:#305885;color:#fff}
 /* souhlas s cookies: okno přes rozmazanou a ztmavenou stránku (vytváří ho mereni.js) */
 html:has(#cookie-lista){overflow:hidden}
-#cookie-lista{inset:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;align-content:center;column-gap:0;padding:20px!important;border:0!important;border-radius:0!important;background:#0f1e3266!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none!important;font:16px/1.45 system-ui,sans-serif!important}
+#cookie-lista{inset:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;align-content:center;column-gap:0;padding:20px!important;border:0!important;border-radius:0!important;background:#0f1e3233!important;-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);box-shadow:none!important;font:16px/1.45 system-ui,sans-serif!important}
 #cookie-lista p{grid-column:1/-1;margin:0!important;padding:26px 22px 18px;background:#fff;border-radius:24px 24px 0 0;color:#1d1d1f;font-weight:600;font-size:17px;text-align:center}
 #cookie-lista button{margin:0!important;padding:13px 8px!important;border:1px solid #305885!important;border-radius:40px!important;background:#305885!important;color:#fff!important;font:700 16px system-ui,sans-serif!important;cursor:pointer}
 #cookie-lista button,#cookie-lista a{position:relative}
@@ -606,6 +606,7 @@ if ("IntersectionObserver" in window) {
       if (e !== okno && e.id !== "gdpr") e.inert = !!okno;
     });
     if (!okno || okno.querySelector("a")) return;
+    okno.querySelector("p").textContent = "Se souhlasem použiji cookies Google Analytics k měření návštěvnosti, abych mohl lépe oslovit ostatní reklamou.";
     const a = document.createElement("a");
     a.href = "#";
     a.textContent = "Ochrana osobních údajů";
